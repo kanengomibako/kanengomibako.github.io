@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>LANDTONE DIY Klon Centaur Kit 解析</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+</head>
+<body>
+<header>
+</header>
+<main>
+ <h1>LANDTONE DIY Klon Centaur Kit 解析</h1>
+ <p align="right">2026年12月21日 カテゴリー：<a href="00275.html">修理・改造・解析</a></p>
+ <hr class="title">
+<strong><p>本ページの情報および回路図はメーカーの公式情報ではなく、独自のリバースエンジニアリングに基づくものです。内容に誤りが含まれる場合があります。また、営利目的（商用）での利用を禁止します。</p>
+<p>The information and schematics on this page are unofficial and based on independent reverse engineering. They may contain inaccuracies. Commercial use is prohibited.</p></strong><hr>
+<p><a href="img/09_404_01_cent_pic.jpg"><img src="img/09_404_01_cent_pic.jpg" height="320"></a></p>
+<p>LANDTONEおよびメーカー不明のKlon Centaurの自作キットを組み立てました。メーカー不明の方は、以下Unbranded（ノーブランド）と表記します。</p>
+<p>Unbrandedキットはオレンジっぽい色で、文字が潰れているところがあります。価格はLANDTONEキットが44ドル、Unbrandedキットは25ドルでした（クーポン利用、送料込み）。回路の解説等については下記サイトをご参照ください。</p>
+<ul>
+<li>Aion FX - <a href="https://aionfx.com/project/refractor-professional-overdrive/">Refractor Professional Overdrive</a></li>
+<li>ElectroSmash Archive - <a href="https://electrosmash.mas-effects.com/klon-centaur-analysis.html">Klon Centaur Analysis</a></li>
+<li>Coda Effects - <a href="https://www.coda-effects.com/p/klon-centaur-circuit-analysis.html">Klon Centaur circuit analysis</a></li>
+</ul>
+<hr />
+<h3>■ 部品のチェック</h3>
+<p><a href="img/09_404_02_centp_pic.JPG"><img src="img/09_404_02_centp_pic.JPG" height="300"></a></p>
+<p>抵抗は両キットともに値が書き込んであります。電解コンデンサは、LANDTONEキットはELNA、UnbrandedキットはRubyconでしたが本物かどうかは不明です。LANDTONEキットは説明書とゴム足が付属しています。</p>
+<ul>
+<li>
+<p>抵抗・コンデンサ</p>
+<p>値を測定すると、以下のように誤差が大きい部品がありました。</p>
+<ul>
+<li>LANDTONEキット　1M → 1.04M（+4%）　15k → 14.5k（-3%）　2.2n → 2.33n（+6%）</li>
+<li>Unbrandedキット　1M → 0.986M（-1.4%）　47k → 47.7k（+1.5%）</li>
+</ul>
+</li>
+<li>
+<p>ダイオード</p>
+<p><a href="img/09_404_03_centd_pic.jpg"><img src="img/09_404_03_centd_pic.jpg" height="200"></a><a href="img/09_404_04_centdd_pic.png"><img src="img/09_404_04_centdd_pic.png" height="200"></a></p>
+<p>両キットとも同じもののようです。 オシロスコープで簡易的にカーブトレースしてみました。手持ちのゲルマニウムダイオードと似た特性になっていたので、特に粗悪なものというわけではなさそうです。</p>
+</li>
+<li>
+<p>オペアンプ TL072C</p>
+<p><a href="img/09_404_05_centop_pic.jpg"><img src="img/09_404_05_centop_pic.jpg" height="200"></a><a href="img/09_404_06_centopsr_pic.png"><img src="img/09_404_06_centopsr_pic.png" height="200"></a></p>
+<p>両キットに付属していたオペアンプTL072Cは、本家TI（Texas Instruments）と比べるとロゴや字体が少し違っていました。スルーレートの測定値は16V/μs程度で、性能自体は問題なさそうです。別メーカーのTL072のリマーク品なのかもしれません。</p>
+</li>
+<li>
+<p>チャージポンプIC ICL7660S</p>
+<p><a href="img/09_404_07_centcp_pic.png"><img src="img/09_404_07_centcp_pic.png" height="200"></a><a href="img/09_404_08_centcpn_pic.png"><img src="img/09_404_08_centcpn_pic.png" height="200"></a></p>
+<p>LANDTONEキットのものはLCSCにある写真と同じ見た目です。Unbrandedキットのものは文字の大きさやロゴが違っています。組み立て後にノイズを測定（上図は500Hz正弦波を入力した状態）すると、Unbrandedキットのものは6kHz付近のノイズが出ていることがわかりました。BOOST機能がない他のチャージポンプICのリマーク品である可能性が高いです。</p>
+</li>
+</ul>
+<hr />
+<h3>■ 基板</h3>
+<p><a href="img/09_404_11_centki.jpg"><img src="img/09_404_11_centki.jpg" height="300"></a></p>
+<p>LANDTONEキットの方が抵抗を入れる穴の間隔が狭くなっています。配線パターンの違いはないようです。以下の印字ミスがありましたが、付属部品の値は正しかったです。 </p>
+<ul>
+<li>LANDTONEキット基板 （誤）321P → （正）821</li>
+<li>Unbrandedキット基板 （誤）420K → （正）430K</li>
+</ul>
+<hr />
+<h3>■ 回路図</h3>
+<p><a href="img/09_404_12_LANDTONE_DIY_Klon_Centaur_Kit_schematic.png"><img src="img/09_404_12_LANDTONE_DIY_Klon_Centaur_Kit_schematic.png" height="360"></a></p>
+<p>入力の1MΩ（R99）は基本的には不要です（トゥルーバイパス配線にする場合は実装してもよい）。出力部分に意図しないミスと思われるものがあり、バイパススイッチと抵抗R26～28が繋がっていません。出音には問題ありませんが、スイッチングノイズに悪影響があるかもしれません。</p>
+<hr />
+<h3>■ 組み立て</h3>
+<p>組み立て方については、LANDTONEキットの説明書よりも<a href="https://guitargearfinder.com/guides/build-klon-centaur-clone-kit/">こちらのページ</a>の方が詳しいです。</p>
+<p><a href="img/09_404_13_centin.jpg"><img src="img/09_404_13_centin.jpg" height="320"></a></p>
+<p>配線材と、値がずれていた部品は手持ちのものに交換しました。前述の回路のミス修正のため、ジャンパー線（0Ω抵抗）を追加してあります。スイッチは3回路（3PDT）ですが、2回路分しか使われておらず、バッファードバイパスとなっています。もちろんトゥルーバイパス配線にすることも可能です。</p>
+</main>
+<footer>
+ <p><a href="../">ホーム</a></p>
+ <p>Copyright &copy; 可燃ごみ箱</p>
+</footer>
+</body>
+</html>
