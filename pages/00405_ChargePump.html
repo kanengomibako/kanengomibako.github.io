@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>チャージポンプICのノイズと過電圧保護</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+</head>
+<body>
+<header>
+</header>
+<main>
+ <h1>チャージポンプICのノイズと過電圧保護</h1>
+ <p align="right">2026年12月26日 カテゴリー：<a href="00166.html">実験等</a></p>
+ <hr class="title">
+<p>エフェクターの電源の倍電圧生成や負電圧生成には、チャージポンプICがよく使われます。<a href="00404_diyCentaur.html">Centaurのキット</a>を組み立てた際にスイッチングノイズの周波数が低いものがあることがわかったので、手持ちのチャージポンプICでスイッチングノイズの周波数が何Hzになるのか調べました。</p>
+<p>※7番ピン周辺の寄生容量が大きいと周波数が低くなるため、下写真のようにピンを根元から折って測定しています。</p>
+<p><a href="img/14_406_01_ic.jpg"><img src="img/14_406_01_ic.jpg" height="200"></a></p>
+<table border="1">
+<thead>
+<tr>
+<th></th>
+<th>発振周波数 実測値</th>
+<th>発振周波数 最低値</th>
+<th>推定周波数BOOST</th>
+<th>絶対最大定格電圧</th>
+<th>LCSC価格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAX1044</td>
+<td>43kHz</td>
+<td>5kHz</td>
+<td>6倍</td>
+<td>10.5V</td>
+<td>$1.9（在庫少ない）</td>
+</tr>
+<tr>
+<td>ICL7660S</td>
+<td>27kHz</td>
+<td>5kHz</td>
+<td>3.5倍</td>
+<td>13V</td>
+<td>$1.2</td>
+</tr>
+<tr>
+<td>TC1044S</td>
+<td>19kHz</td>
+<td>規定なし</td>
+<td>4.5倍</td>
+<td>13V</td>
+<td>$1.8（秋月電子180円）</td>
+</tr>
+<tr>
+<td>TC7660S</td>
+<td>21kHz</td>
+<td>規定なし</td>
+<td>4.5倍</td>
+<td>13V</td>
+<td>$1.2</td>
+</tr>
+<tr>
+<td>TC7662B</td>
+<td>21kHz</td>
+<td>規定なし</td>
+<td>4.5倍</td>
+<td>16.5V</td>
+<td>$1.7</td>
+</tr>
+</tbody>
+</table>
+<p>MAX1044は、確実に20kHz以上の可聴域外の周波数になります。ICL7660Sは実測で充分高い周波数で、20kHz以上になる可能性は高いです。TC1044Sはいくつかの個体を測定しましたが、いずれも19kHz程度でした。TC7660SやTC7662Bも充分高い周波数にはならないので、Microchip Technology社のものは避けた方が無難かもしれません。</p>
+<hr />
+<h3>■ 過電圧保護</h3>
+<p>現在普及しているパワーサプライでは簡単に12Vや18Vを供給することができるため、耐圧が低いチャージポンプICの過電圧保護は必須といってよいでしょう。ここでは専用ICでの保護（<a href="00379_10VBlocker.html">10V Blocker</a>参照）以外のものを紹介します。</p>
+<p><a href="img/14_406_02_ovp.png"><img src="img/14_406_02_ovp.png" height="240"></a></p>
+<ul>
+<li>
+<p>10V ツェナーダイオード（3W以上推奨）</p>
+<p>12Vや18Vを供給した場合、電源の過電流保護が働き電源供給がストップすることが期待できます。10V付近の微妙な供給電圧の場合は、ツェナーダイオード自体の発熱によりツェナー電圧が上がって持ちこたえられます。確実な方法とはいえませんが、部品1個で済むので簡単です。</p>
+</li>
+<li>
+<p>Pch MOSFET + PNPトランジスタ + ツェナーダイオード（またはTL431）</p>
+<p><a href="00312.html">BOSS FZ-1W</a>で採用されている回路で、やや部品点数は多くなります。ツェナー電圧には多少ばらつきがありますが、確実に電源の遮断ができます。TL431を使うと、遮断電圧の精度が上がります。</p>
+</li>
+</ul>
+</main>
+<footer>
+ <p><a href="../">ホーム</a></p>
+ <p>Copyright &copy; 可燃ごみ箱</p>
+</footer>
+</body>
+</html>
